@@ -7,14 +7,12 @@
 
 # LLM Wiki
 
-This Obsidian vault is an **LLM Wiki** (Karpathy pattern): the human captures, the agent ingests and maintains. Obsidian is the IDE, you (the agent) are the programmer, this wiki is the codebase.
+This Obsidian vault contains an **LLM Wiki** (Karpathy pattern): the human captures, the agent ingests and maintains. Obsidian is the IDE, you (the agent) are the programmer, this wiki is the codebase.
 
-## Orient First (Every Session)
+## Orient First
 
 1. Read `index.md`.
-2. Read the last entries of `log.md` — recent activity.
-
-After changing the vault, update `index.md` (if pages changed) and append to `log.md`.
+2. Read the last entries of `log.md`.
 
 ## Architecture and Roles
 
@@ -27,7 +25,13 @@ The architectural layers are **raw sources**, the **generated wiki**, and the **
 | Generated wiki | `Wiki/` | Agent | **Evergreen pages** — cross-linked concept and entity pages. The compounding knowledge. |
 | Generated wiki | `Wiki/Digests/` | Agent | **Digests** — one synthesis per completed calendar period. |
 
-The **index** (`index.md`, the page catalog) and the **log** (`log.md`, the audit trail) live at the vault root beside this file. Folders not listed above hold the human's own notes: read them when relevant, and edit them only when the human asks.
+The **index** (`index.md`, the page catalog) and the **log** (`log.md`, the audit trail) live at the vault root beside this file.
+
+## Managed Scope
+
+Memex manages the role-mapped folders above, `index.md`, `log.md`, and this constitution. Folders elsewhere hold the human's own notes.
+
+After an operation changes managed content, update `index.md` if its catalog changed and append a `log.md` entry.
 
 ## Frontmatter
 
