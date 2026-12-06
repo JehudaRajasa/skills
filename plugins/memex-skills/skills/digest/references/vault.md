@@ -1,6 +1,6 @@
 # Resolving the vault
 
-Every wiki skill runs against a **vault** — an LLM Wiki (Karpathy pattern) whose root `AGENTS.md` (or `CLAUDE.md`) is the **constitution**. Resolve the vault the same way every run, read the constitution, and run the operation in the vault's own terms.
+Every wiki skill runs against a **vault** containing an LLM Wiki (Karpathy pattern). The vault's root `AGENTS.md` (or `CLAUDE.md`) is the wiki's **constitution**. Resolve the vault the same way every run, read the constitution, and run the operation in the wiki's own terms.
 
 ## Which vault
 
@@ -18,7 +18,13 @@ The skills speak in **roles**; the constitution binds each role to this vault's 
 
 Resolve links by the intended page's role as well as its name. For name collisions, use the intended page's vault-relative path, including the future evergreen path for candidates, and preserve the display name with `[[path/to/Page|Page]]`.
 
-The constitution also owns the **session-close protocol** — what to update and append when an operation ends. Follow it; the skill body carries only its own operation.
+## Managed scope
+
+Before any content search or maintenance, resolve the constitution's role-mapped paths, index, log, and schema. Together they define the **managed scope**. Scope content searches and maintenance to those paths; being inside the vault alone does not make a note managed. If a required mapping is unclear, ask before proceeding.
+
+Human-owned notes outside managed scope may supply relevant context. Read only those needed for the task, and edit them only at the user's request. Keep them outside lint findings, candidate counts, and automatic bookkeeping.
+
+The constitution owns the **session-close protocol** — what to update and append when an operation ends. Apply it to changes within managed scope only; read-only questions and unrelated edits leave the index and log unchanged. The skill body carries only its own operation.
 
 ## Access
 
